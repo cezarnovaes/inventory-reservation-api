@@ -1,7 +1,6 @@
 # Inventory Reservation API
 
 Serviço de **reservas temporárias de estoque** para um e-commerce que, em promoções, vendia mais unidades do que tinha.
-Resolve o desafio **BE-01 (Backend Engineering, Easy/Medium)** do caderno *CODERS Technical Challenges*.
 
 > Dez clientes tentam reservar ao mesmo tempo 1 unidade de um produto que tem 5. **Exatamente 5 conseguem**, e isso
 > é provado por um teste automatizado contra PostgreSQL real (repetido 20 vezes) e por um script contra a aplicação
