@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: inventory-reservation-api
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:inventory}
+    username: ${DB_USER:inventory}
+    password: ${DB_PASSWORD:inventory}
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 5000
+      # Quem espera pelo lock de uma linha (produto muito disputado) desiste em 5 s em vez de empilhar requisições;
+      # nenhuma consulta pode segurar uma conexão por mais de 10 s
+      connection-init-sql: SET lock_timeout = '5s'; SET statement_timeout = '10s'
+  mvc:
+    problemdetails:
+      enabled: true
+
+inventory:
+  reservation:
+    # Quanto tempo uma reserva segura as unidades antes de devolvê-las sozinha
+    ttl: PT10M
+    # Maior quantidade por reserva: evita que um único pedido trave todo o estoque de uma promoção
+    max-quantity: 100
+    sweeper:
+      enabled: true
+      interval: PT5S
+      batch-size: 500
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
